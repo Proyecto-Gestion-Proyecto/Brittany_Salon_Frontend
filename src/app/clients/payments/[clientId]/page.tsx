@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useRouter, useParams, useSearchParams } from "next/navigation";
 import { ClientService } from "@/services/client.service";
 import { PaymentService } from "@/services/payment.service";
@@ -12,11 +12,11 @@ import { Navbar } from "@/components/layout/Navbar";
 import { AlertService } from "@/components/common/AlertService";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-export default function ClientPaymentsPage() {
-  const router = useRouter();
-  const params = useParams();
-  const searchParams = useSearchParams();
-  const clientId = Number(params.clientId);
+function ClientPaymentsContent() {
+ const router = useRouter();
+ const params = useParams();
+ const searchParams = useSearchParams();
+ const clientId = Number(params.clientId);
 
   const [client, setClient] = useState<Client | null>(null);
   const [payments, setPayments] = useState<Payment[]>([]);
@@ -412,5 +412,13 @@ export default function ClientPaymentsPage() {
 
       <Footer />
     </>
+  );
+}
+
+export default function ClientPaymentsPage() {
+  return (
+    <Suspense fallback={null}>
+      <ClientPaymentsContent />
+    </Suspense>
   );
 }

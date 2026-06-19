@@ -9,10 +9,10 @@ async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
     throw content || { message: res.statusText || "Request failed" };
   }
-  const normalizeDates = (obj: any) => {
+  const normalizeDates = (obj: any): any => {
     if (!obj || typeof obj !== 'object') return obj;
     if (Array.isArray(obj)) {
-      return obj.map(item => normalizeDates(item));
+      return obj.map((item: any) => normalizeDates(item));
     }
     const copy: any = { ...obj };
     for (const key of Object.keys(copy)) {

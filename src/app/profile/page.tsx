@@ -133,7 +133,7 @@ export default function ProfilePage() {
           {
             name: editedName,
             email: editedEmail,
-            phone: parseInt(editedPhone),
+            phone: editedPhone,
             specialty: user.specialty,
             isActive: user.isActive
           },

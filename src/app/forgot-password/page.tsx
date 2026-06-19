@@ -8,8 +8,6 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 function getForgotErrorMessage(err: unknown): string {
   if (err instanceof AuthError) {
     switch (err.status) {
-      case 404:
-        return 'No existe una cuenta registrada con ese correo electronico.';
       case 429:
         return 'Demasiadas solicitudes. Espera unos minutos antes de intentar de nuevo.';
       case 503:

@@ -295,7 +295,7 @@ export default function EmployeeForm({
         const createData: CreateEmployeeRequest = {
           name: formData.name.trim(),
           email: cleanEmail(formData.email.trim().toLowerCase()),
-          phone: Number(formData.phone),
+          phone: formData.phone.trim(),
           password: formData.password,
           specialty: formData.specialty,
         };
@@ -318,7 +318,7 @@ export default function EmployeeForm({
         const updateData: UpdateEmployeeRequest = {
           name: formData.name.trim(),
           email: cleanEmail(formData.email.trim().toLowerCase()),
-          phone: Number(formData.phone),
+          phone: formData.phone.trim(),
           specialty: formData.specialty,
           isActive: true,
         };

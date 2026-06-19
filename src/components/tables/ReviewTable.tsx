@@ -7,6 +7,7 @@ import { AlertService } from "@/components/common/AlertService";
 
 interface EditModal {
   reviewId: number;
+  clientId: number;
   rating: number;
   comment: string;
 }
@@ -46,19 +47,19 @@ export default function ReviewTable() {
     }
   };
 
-  const handleDeleteReview = async (reviewId: number) => {
+  const handleDeleteReview = async (reviewId: number, clientId: number) => {
     try {
       const confirmed = await AlertService.confirm('Eliminar reseña', '¿Eliminar esta reseña permanentemente?', 'Sí, eliminar', 'Cancelar');
       if (!confirmed) return;
-      await deleteReview(reviewId);
+      await deleteReview(reviewId, clientId);
       await AlertService.success('Eliminado', 'Reseña eliminada');
     } catch (err: any) {
       await AlertService.error('Error', err?.message || 'No se pudo eliminar la reseña');
     }
   };
 
-  const handleEditClient = (reviewId: number, currentRating: number, currentComment?: string | null) => {
-    setEditModal({ reviewId, rating: currentRating, comment: currentComment ?? '' });
+  const handleEditClient = (reviewId: number, clientId: number, currentRating: number, currentComment?: string | null) => {
+    setEditModal({ reviewId, clientId, rating: currentRating, comment: currentComment ?? '' });
   };
 
   const handleEditSave = async () => {
@@ -68,7 +69,7 @@ export default function ReviewTable() {
       return;
     }
     try {
-      await updateClient(editModal.reviewId, { rating: editModal.rating, comment: editModal.comment });
+      await updateClient(editModal.reviewId, editModal.clientId, { rating: editModal.rating, comment: editModal.comment });
       await AlertService.success('Actualizado', 'Reseña actualizada');
       setEditModal(null);
     } catch (err: any) {
@@ -113,8 +114,8 @@ export default function ReviewTable() {
               <td>
                 <div className="d-flex flex-column gap-1">
                   <button className="btn btn-sm btn-outline-primary" onClick={() => handleReply(r.reviewId)}>Responder</button>
-                  <button className="btn btn-sm btn-outline-warning" onClick={() => handleEditClient(r.reviewId, r.rating, r.comment ?? '')}>Editar (Cliente)</button>
-                  <button className="btn btn-sm btn-outline-danger" onClick={() => handleDeleteReview(r.reviewId)}>Eliminar</button>
+                  <button className="btn btn-sm btn-outline-warning" onClick={() => handleEditClient(r.reviewId, r.clientId, r.rating, r.comment ?? '')}>Editar (Cliente)</button>
+                  <button className="btn btn-sm btn-outline-danger" onClick={() => handleDeleteReview(r.reviewId, r.clientId)}>Eliminar</button>
                   {r.response && <button className="btn btn-sm btn-outline-secondary mt-1" onClick={() => handleDeleteResponse(r.reviewId)}>Eliminar respuesta</button>}
                 </div>
               </td>

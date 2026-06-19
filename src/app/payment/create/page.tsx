@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import PaymentForm from "@/components/forms/PaymentForm";
 import { PaymentService } from "@/services/payment.service";
@@ -9,8 +9,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { AlertService } from "@/components/common/AlertService";
 import { AppointmentService } from "@/services/appointment.service";
 import { ClientService } from "@/services/client.service";
- 
-export default function CreatePaymentPage() {
+
+function CreatePaymentContent() {
  const router = useRouter();
  const searchParams = useSearchParams();
  const [loading, setLoading] = useState(false);
@@ -92,7 +92,7 @@ export default function CreatePaymentPage() {
 	return (
            <>
              <Navbar />
-             
+
              <main className="py-5">
                <div className="container">
                  <a href="#" onClick={handleBackClick} className="btn btn-secondary mb-4">
@@ -109,16 +109,24 @@ export default function CreatePaymentPage() {
                    </div>
                  )}
                </div>
-                <PaymentForm 
-                  onSubmit={handleSubmit} 
-                  loading={loading} 
-                  error={error} 
+                <PaymentForm
+                  onSubmit={handleSubmit}
+                  loading={loading}
+                  error={error}
                   success={success}
                   initialValues={initialAppointmentId ? { appointmentId: initialAppointmentId } : {}}
                 />
              </main>
-             
+
              <Footer />
            </>
       );
+}
+
+export default function CreatePaymentPage() {
+  return (
+    <Suspense fallback={null}>
+      <CreatePaymentContent />
+    </Suspense>
+  );
 }

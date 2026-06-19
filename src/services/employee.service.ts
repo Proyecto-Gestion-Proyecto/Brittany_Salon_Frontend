@@ -70,7 +70,7 @@ export class EmployeeService {
         employeeId: result.employeeId ?? result.id,
         name: result.name,
         email: result.email,
-        phone: result.phone ? Number(result.phone) : undefined,
+        phone: result.phone,
         specialty: result.specialty,
         isActive: result.isActive,
         createdAt: result.createdAt,

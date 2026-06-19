@@ -10,8 +10,6 @@ function getResetErrorMessage(err: unknown): string {
     switch (err.status) {
       case 400:
         return 'El codigo ingresado es invalido o ya fue utilizado.';
-      case 410:
-        return 'El codigo ha expirado. Solicita uno nuevo.';
       case 429:
         return 'Demasiados intentos. Espera unos minutos antes de intentar de nuevo.';
       case 503:

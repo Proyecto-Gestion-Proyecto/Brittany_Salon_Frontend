@@ -3,9 +3,9 @@ export interface Employee {
   employeeId?: number;
   name: string;
   email: string;
-  phone?: number;
+  phone?: string;
   specialty?: string;
-  imageUrl?: string; 
+  imageUrl?: string;
   isActive?: boolean;
   createdAt?: Date;
 }
@@ -13,7 +13,7 @@ export interface Employee {
 export interface CreateEmployeeRequest {
   name: string;
   email: string;
-  phone: number;
+  phone: string;
   password: string;
   specialty?: string;
 }
@@ -21,7 +21,7 @@ export interface CreateEmployeeRequest {
 export interface UpdateEmployeeRequest {
   name: string;
   email: string;
-  phone?: number;
+  phone?: string;
   specialty?: string;
   isActive: boolean;
   currentPassword?: string;
